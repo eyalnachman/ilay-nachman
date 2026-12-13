@@ -3,7 +3,7 @@ PATH	BYTES	SIZE_MB	OVER_25MB
 .gitignore	23	0.000	
 .nojekyll	0	0.000	
 CNAME	18	0.000	
-FILES.txt	80872	0.081	
+FILES.txt	80920	0.081	
 README-HE.txt	2733	0.003	
 README.md	515	0.001	
 album/index.html	180	0.000	
@@ -74,8 +74,8 @@ fonts/Ilay-Handwriting.ttf	19344	0.019
 fonts.css	1292	0.001	
 heart/index.html	180	0.000	
 heart.html	142442	0.142	
-home/index.html	178	0.000	
-home.html	12308	0.012	
+home/index.html	2153	0.002	
+home.html	14262	0.014	
 images/accessibility-icon.webp	9964	0.010	
 images/artwork/Ilay-disco.png	1285449	1.285	
 images/artwork/Ilay-fish.jpg	121562	0.122	
@@ -530,6 +530,7 @@ images/remote/6c2843ac0c2b90d4.png	4185	0.004
 images/remote/7df17411311d63f3.png	38451	0.038	
 images/remote/854a21c464b40419.png	323914	0.324	
 images/remote/aef8233fd406a175.png	68159	0.068	
+images/share-home-20261213.png	1520153	1.520	
 images/shirts/color-0.jpeg.webp	51878	0.052	
 images/shirts/color-1.jpeg.webp	63380	0.063	
 images/shirts/color-10.jpeg.webp	84792	0.085	
@@ -565,7 +566,7 @@ images/shirts/color-6.jpg.webp	100628	0.101
 images/shirts/color-7.jpeg.webp	103458	0.103	
 images/shirts/color-8.jpeg.webp	36696	0.037	
 images/shirts/color-9.jpeg.webp	137008	0.137	
-index.html	919	0.001	
+index.html	2889	0.003	
 language-navigation.js	1196	0.001	
 moments/birthday-video.mp4	2787139	2.787	
 moments/index.html	184	0.000	
