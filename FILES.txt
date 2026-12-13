@@ -50,7 +50,7 @@ en/fish.html	15123	0.015
 en/heart/index.html	180	0.000	
 en/heart.html	119003	0.119	
 en/home/index.html	178	0.000	
-en/home.html	11898	0.012	
+en/home.html	11894	0.012	
 en/index.html	1001	0.001	
 en/moments/index.html	184	0.000	
 en/moments.html	73695	0.074	
@@ -75,7 +75,7 @@ fonts.css	1292	0.001
 heart/index.html	180	0.000	
 heart.html	142442	0.142	
 home/index.html	178	0.000	
-home.html	12312	0.012	
+home.html	12308	0.012	
 images/accessibility-icon.webp	9964	0.010	
 images/artwork/Ilay-disco.png	1285449	1.285	
 images/artwork/Ilay-fish.jpg	121562	0.122	
@@ -1133,7 +1133,7 @@ originals/supplied/תמונות צבעים/תכלת.jpeg	198047	0.198
 shirts-en.js	3162	0.003	
 shirts.js	3336	0.003	
 site-en.js	32053	0.032	
-site-white.css	110151	0.110	
+site-white.css	110280	0.110	
 site.css	17579	0.018	
 site.js	33111	0.033	
 vibe/index.html	178	0.000	

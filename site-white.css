@@ -2094,3 +2094,6 @@ dialog.fabric-dialog > img {
  }
  dialog.fabric-dialog > img { left:48px; top:60px; width:calc(100% - 96px); height:calc(100% - 136px); }
 }
+
+/* The home banner spans the viewport without the inherited 5px side margins. */
+.home-page > main > .hero { margin-inline:0; }
