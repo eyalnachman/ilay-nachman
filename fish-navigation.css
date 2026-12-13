@@ -1,0 +1,25 @@
+/* The logo's fish replaces paging chevrons without changing labels or hit areas. */
+:is(.moment-previous,.moment-next,.remembrance-previous,.remembrance-next,[data-folio-previous],[data-folio-next]) {
+ font-size:0!important; background:transparent!important; border:0!important;
+ outline:none!important; box-shadow:none!important; border-radius:0!important;
+ transform:translateY(-50%)!important;
+}
+:is(.moment-previous,.moment-next,.remembrance-previous,.remembrance-next,[data-folio-previous],[data-folio-next]) > svg { display:none!important; }
+:is(.moment-previous,.moment-next,.remembrance-previous,.remembrance-next,[data-folio-previous],[data-folio-next])::after {
+ content:""; display:block; position:absolute; left:50%; top:50%; width:28.8px; height:18px;
+ background:currentColor; pointer-events:none;
+ -webkit-mask:url('images/cursor-fish.svg?v=20261207-final') center / contain no-repeat;
+ mask:url('images/cursor-fish.svg?v=20261207-final') center / contain no-repeat;
+ transform:translate(-50%,-50%);
+}
+/* The source fish faces left. Hebrew previous controls are on the right. */
+:is(.moment-previous,.remembrance-previous,[data-folio-previous])::after { transform:translate(-50%,-50%) scaleX(-1); }
+html[lang="en"] :is(.moment-previous,.remembrance-previous,[data-folio-previous])::after { transform:translate(-50%,-50%); }
+html[lang="en"] :is(.moment-next,.remembrance-next,[data-folio-next])::after { transform:translate(-50%,-50%) scaleX(-1); }
+:is([data-folio-previous],[data-folio-next]):disabled { color:#aeb8c6!important; }
+@media(max-width:650px) {
+ :is(.moment-previous,.moment-next,.remembrance-previous,.remembrance-next,[data-folio-previous],[data-folio-next])::after { width:24.3px; height:16.2px; }
+}
+
+/* Keyboard focus highlights the fish itself without drawing a surrounding shape. */
+:is(.moment-previous,.moment-next,.remembrance-previous,.remembrance-next,[data-folio-previous],[data-folio-next]):focus-visible::after { filter:drop-shadow(0 0 2px currentColor); }

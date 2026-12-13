@@ -1,0 +1,12 @@
+.cursor-fish {
+ position:fixed; left:0; top:0; width:32px; height:19px; margin:0;
+ z-index:9999; pointer-events:none!important; user-select:none; opacity:0;
+ transition:opacity .2s ease; will-change:transform;
+ background:transparent; border-radius:0;
+ box-shadow:none;
+}
+.cursor-fish.is-visible { opacity:.62; }
+@media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) {
+ .cursor-fish { display:none!important; }
+}
+.reduce-site-motion .cursor-fish { display:none!important; }

@@ -1,0 +1,58 @@
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/GoogleSans-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/GoogleSans-500.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/GoogleSans-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/GoogleSans-700.ttf) format('truetype');
+}
+500;600;700&display=swap');
+
+@font-face {
+  font-family: "Ilay Handwriting";
+  src: url("./fonts/Ilay-Handwriting.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-site: "Google Sans", Arial, sans-serif;
+  --font-handwriting: "Ilay Handwriting", var(--font-site);
+}
+
+body {
+  font-family: var(--font-site);
+}
+
+.handwriting {
+  font-family: var(--font-handwriting);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+@font-face {
+ font-family: "Google Sans Counter";
+ src: url("./fonts/Google-Sans-Flex-ExtraLight.ttf") format("truetype");
+ font-weight: 200; font-style: normal; font-display: swap;
+}

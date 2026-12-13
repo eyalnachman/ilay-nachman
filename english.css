@@ -1,0 +1,99 @@
+/* English edition: retain Ilay's colours and imagery, with a natural LTR reading flow. */
+html[lang="en"] { --font-handwriting:var(--font-site); }
+html[lang="en"] body { direction:ltr; }
+html[lang="en"] .brand-name { font-family:var(--font-site); font-size:clamp(21px,2vw,30px); font-weight:400; }
+html[lang="en"] header nav a { padding-inline:10px; white-space:nowrap; }
+html[lang="en"] .word-loop-track span,html[lang="en"] .loop-toggle { direction:ltr; }
+html[lang="en"] .tattoo-story,html[lang="en"] .colors-intro,html[lang="en"] .colors-intro h2,html[lang="en"] .colors-intro p,html[lang="en"] .cairn-category h2,html[lang="en"] .cairn-section,html[lang="en"] .heart-story-copy,html[lang="en"] .heart-dialog .heart-story-text,html[lang="en"] .heart-story-heading { direction:ltr; text-align:left; }
+html[lang="en"] .home-story .story { direction:ltr; text-align:left; }
+html[lang="en"] .home-story .story p { font-size:clamp(18px,1.5vw,22px) !important; line-height:1.65 !important; }
+html[lang="en"] .handwriting { font-family:var(--font-site); }
+html[lang="en"] .handwriting-quote-en { background:#acd1cf; color:#293b44; padding:clamp(24px,4vw,48px); font-family:var(--font-site) !important; font-style:normal; box-sizing:border-box; }
+html[lang="en"] .page-banner-strip h1 { font-family:var(--font-site); font-weight:400; font-size:clamp(24px,3.2vw,44.8px); }
+html[lang="en"] .heart-card span { line-height:1.4; }
+html[lang="en"] .memory-book,html[lang="en"] .writing-poem-columns { direction:ltr; }
+html[lang="en"] .writing-book-copy,html[lang="en"] .writing-book-copy h3,html[lang="en"] .writing-book-copy .folio-toggle.book-action,html[lang="en"] .writing-poem h3,html[lang="en"] .writing-poem-column { text-align:left; }
+html[lang="en"] .writing-poem-column { font-size:17px; line-height:1.9; }
+html[lang="en"] .folio-controls [data-folio-previous] { left:0; right:auto; }
+html[lang="en"] .folio-controls [data-folio-next] { right:0; left:auto; }
+html[lang="en"] .folio-controls button svg { transform:rotate(180deg); }
+html[lang="en"] dialog.moment-dialog .moment-previous { left:10px; right:auto; transform:translateY(-50%) rotate(180deg); }
+html[lang="en"] dialog.moment-dialog .moment-next { right:10px; left:auto; transform:translateY(-50%) rotate(180deg); }
+html[lang="en"] .cairn-category-nav { direction:ltr; }
+html[lang="en"] .memorial-credit { line-height:1.7; max-width:850px; margin-inline:auto; }
+@media(max-width:760px) {
+ html[lang="en"] .writing-poem-column { font-size:16px; }
+ html[lang="en"] header nav a { font-size:14px; padding-inline:9px; }
+ html[lang="en"] .brand-name { font-size:23px; }
+ html[lang="en"] .home-hero-title h1 { font-size:clamp(28px,8vw,44px); }
+ html[lang="en"] .heart-story-heading h2 { font-size:23px; line-height:1.4; }
+ html[lang="en"] dialog.moment-dialog .moment-previous { left:3px; }
+ html[lang="en"] dialog.moment-dialog .moment-next { right:3px; }
+}
+html[lang="en"] .heart-cards .heart-card { direction:ltr; }
+html[lang="en"] .colors-fabric { direction:ltr; }
+html[lang="en"] .contact-form,html[lang="en"] .contact-form label,html[lang="en"] .contact-form input,html[lang="en"] .contact-form textarea,html[lang="en"] .contact-privacy,html[lang="en"] .contact-status,html[lang="en"] .cairn-intro > div { direction:ltr; text-align:left; }
+@media(max-width:650px) { html[lang="en"] .accessibility-controls.is-minimized summary { min-width:104px; } }
+html[lang="en"] .handwriting-story { display:block; }
+
+/* Keep the Hebrew identity and the two header edges identical across languages. */
+html[lang="en"] header { direction:rtl; }
+html[lang="en"] header nav { direction:ltr; }
+html[lang="en"] header .brand { direction:rtl; }
+html[lang="en"] header .brand-name.handwriting { font-family:"Ilay Handwriting",var(--font-site); font-size:clamp(19.89px,1.9125vw,32.13px); font-weight:400; }
+@media(max-width:650px) { html[lang="en"] header .brand-name.handwriting { font-size:24.48px; } }
+
+/* English uses the site's regular type, keeping the Hebrew header signature intact. */
+html[lang="en"] .home-hero-title h1 { font-family:var(--font-site); font-size:clamp(28px,3.6vw,48px); }
+html[lang="en"] .home-hero-title span { font-family:var(--font-site); font-size:clamp(20px,2.4vw,30px); }
+html[lang="en"] footer.memorial-footer .memorial-motto { font-family:var(--font-site); font-size:clamp(20px,2vw,28px); }
+html[lang="en"] .fish-page .handwriting-story .handwriting-quote-en { --reading-size:clamp(22px,2vw,28px); font-family:var(--font-site) !important; font-style:normal; }
+html[lang="en"] .word-loop-track { animation-direction:reverse; --marquee-size:clamp(20px,2.4vw,32px); }
+html[lang="en"] .word-loop-track .loop-fish { transform:scaleX(-1); }
+html[lang="en"] .home-story .story .home-story-ending { text-align:center; }
+@media(max-width:650px) {
+ html[lang="en"] .home-hero-title h1 { font-size:clamp(24px,7vw,32px); }
+ html[lang="en"] .home-hero-title span { font-size:22px; }
+}
+
+/* English fills each newest-first row from left to right. */
+html[lang="en"] .heart-cards { direction:ltr; }
+
+html[lang="en"] footer.memorial-footer .memorial-motto.handwriting { font-family:"Ilay Handwriting",var(--font-site); font-size:clamp(26px,3vw,40px); font-weight:400; line-height:1.1; }
+
+html[lang="en"] .home-hero-title span { font-family:"Ilay Handwriting",var(--font-site); font-weight:400; font-synthesis:none; }
+
+/* Enlarge only the handwritten years in the English opening banner. */
+html[lang="en"] .home-hero-title span { font-size:clamp(27px,3.24vw,40.5px); }
+@media(max-width:650px) { html[lang="en"] .home-hero-title span { font-size:29.7px; } }
+
+/* A single, evenly sized row for the English desktop navigation. */
+@media (min-width:851px) {
+ html[lang="en"] header { grid-template-columns:minmax(150px,1fr) auto minmax(75px,1fr); column-gap:12px; }
+ html[lang="en"] header nav { flex-wrap:nowrap; gap:clamp(2px,.45vw,8px); }
+ html[lang="en"] header nav a { font-size:clamp(12px,1.05vw,16px); padding-inline:clamp(3px,.55vw,8px); white-space:nowrap; }
+}
+@media (max-width:850px) {
+ html[lang="en"] dialog.moment-dialog .moment-previous { left:2px; right:auto; }
+ html[lang="en"] dialog.moment-dialog .moment-next { right:2px; left:auto; }
+}
+html[lang="en"] .remembrance-dialog .remembrance-previous { left:8px; right:auto; transform:translateY(-50%) rotate(180deg); }
+html[lang="en"] .remembrance-dialog .remembrance-next { right:8px; left:auto; transform:translateY(-50%) rotate(180deg); }
+@media(max-width:850px) {
+ html[lang="en"] .remembrance-dialog .remembrance-previous { left:0; }
+ html[lang="en"] .remembrance-dialog .remembrance-next { right:0; }
+}
+
+/* Handwritten numerals have a smaller ink height; match the name's capitals visually. */
+html[lang="en"] .home-hero-title span { font-size:clamp(27.4px,3.52vw,47px); line-height:1; }
+@media(max-width:650px) {
+ html[lang="en"] .home-hero-title span { font-size:clamp(23.5px,6.85vw,31.3px); }
+}
+@media(max-width:850px) {
+ html[lang="en"] header nav { gap:4px 5px; }
+ html[lang="en"] header nav a { font-size:12px; padding-inline:4px; }
+}
+@media(max-width:850px) {
+ html[lang="en"] header nav { gap:4px 3px; }
+ html[lang="en"] header nav a { font-size:clamp(10px,2.8vw,12px); padding-inline:2px; }
+}
