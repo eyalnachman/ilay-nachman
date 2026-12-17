@@ -575,7 +575,13 @@ if (contactDialog && contactMailButton) {
     event.preventDefault();
     if (contactSending || !contactForm.reportValidity()) return;
     const fields = new FormData(contactForm);
-    if (fields.get('_honey')) return;
+    if (fields.get('botcheck')) return;
+    if (!fields.get('access_key')) {
+      updateContactFallback();
+      contactFallback.hidden = false;
+      contactStatus.textContent = 'The new form is awaiting activation. You can use the email link below.';
+      return;
+    }
     contactFallback.hidden = true;
     contactSending = true;
     contactSubmit.disabled = true;
@@ -589,17 +595,18 @@ if (contactDialog && contactMailButton) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
+          access_key: fields.get('access_key'),
           name: fields.get('name'), email: fields.get('email'),
           message: fields.get('message'),
-          _subject: 'Message from Ilay’s website: ' + fields.get('subject'),
-          _template: 'table', _honey: fields.get('_honey'),
-          _url: location.origin + location.pathname
+          subject: 'Message from Ilay’s website: ' + fields.get('subject'),
+          from_name: 'Ilay Nachman Website',
+          botcheck: false,
+          website: location.origin + location.pathname
         })
       });
       const result = await response.json();
       if (!response.ok || !(result.success === true || result.success === 'true')) {
         const failure = new Error('Submission not accepted');
-        if (/activat/i.test(String(result.message || ''))) failure.name = 'FormActivationRequired';
         throw failure;
       }
       contactForm.reset();
@@ -607,11 +614,7 @@ if (contactDialog && contactMailButton) {
     } catch (error) {
       updateContactFallback();
       contactFallback.hidden = false;
-      contactStatus.textContent = error.name === 'FormActivationRequired'
-        ? 'The recipient email address is awaiting activation. Until then, please write to yifatkn@gmail.com.'
-        : error.name === 'AbortError'
-        ? 'The service did not confirm the request in time. Your details are saved in this form. Use the link below to open an email with your message. We cannot confirm whether the service received the request.'
-        : 'Your message was not sent. Your details remain in the form. Please try again or email yifatkn@gmail.com.';
+      contactStatus.textContent = "We did not receive confirmation from the service. Your details remain in the form. Please check before sending again, or use the email link below.";
     } finally {
       clearTimeout(timeout);
       contactSending = false;

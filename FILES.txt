@@ -51,7 +51,7 @@ en/fish.html | 15127
 en/fish/index.html | 178
 en/heart.html | 119005
 en/heart/index.html | 180
-en/home.html | 12097
+en/home.html | 12166
 en/home/index.html | 178
 en/index.html | 1175
 en/moments.html | 73932
@@ -76,7 +76,7 @@ fonts/GoogleSans-OFL.txt | 4488
 fonts/Ilay-Handwriting.ttf | 19344
 heart.html | 142444
 heart/index.html | 180
-home.html | 14373
+home.html | 14442
 home/index.html | 2081
 images/accessibility-icon.webp | 9964
 images/artwork/Ilay-disco.png | 1285449
@@ -1140,10 +1140,10 @@ originals/supplied/תמונות צבעים/תכלת.jpeg | 198047
 originals/uploads-dec17/yoav.jpeg | 27994
 shirts-en.js | 3162
 shirts.js | 3336
-site-en.js | 33352
+site-en.js | 33180
 site-white.css | 111980
 site.css | 17579
-site.js | 34433
+site.js | 34259
 vibe.html | 8942
 vibe/index.html | 178
 video/hero-home.mp4 | 5251924

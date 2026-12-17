@@ -592,7 +592,13 @@ if (contactDialog && contactMailButton) {
     event.preventDefault();
     if (contactSending || !contactForm.reportValidity()) return;
     const fields = new FormData(contactForm);
-    if (fields.get('_honey')) return;
+    if (fields.get('botcheck')) return;
+    if (!fields.get('access_key')) {
+      updateContactFallback();
+      contactFallback.hidden = false;
+      contactStatus.textContent = 'הטופס החדש ממתין להפעלה. אפשר להשתמש בקישור המייל למטה.';
+      return;
+    }
     contactFallback.hidden = true;
     contactSending = true;
     contactSubmit.disabled = true;
@@ -606,17 +612,18 @@ if (contactDialog && contactMailButton) {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
+          access_key: fields.get('access_key'),
           name: fields.get('name'), email: fields.get('email'),
           message: fields.get('message'),
-          _subject: 'פנייה מהאתר של עילי: ' + fields.get('subject'),
-          _template: 'table', _honey: fields.get('_honey'),
-          _url: location.origin + location.pathname
+          subject: 'פנייה מהאתר של עילי: ' + fields.get('subject'),
+          from_name: 'Ilay Nachman Website',
+          botcheck: false,
+          website: location.origin + location.pathname
         })
       });
       const result = await response.json();
       if (!response.ok || !(result.success === true || result.success === 'true')) {
         const failure = new Error('Submission not accepted');
-        if (/activat/i.test(String(result.message || ''))) failure.name = 'FormActivationRequired';
         throw failure;
       }
       contactForm.reset();
@@ -624,11 +631,7 @@ if (contactDialog && contactMailButton) {
     } catch (error) {
       updateContactFallback();
       contactFallback.hidden = false;
-      contactStatus.textContent = error.name === 'FormActivationRequired'
-        ? 'כתובת היעד ממתינה לאישור במייל. עד להפעלת הטופס אפשר לכתוב ל־yifatkn@gmail.com.'
-        : error.name === 'AbortError'
-        ? 'שירות השליחה לא אישר את הבקשה בזמן. הפרטים נשמרו; אפשר לפתוח מייל עם ההודעה באמצעות הקישור למטה. לא ידוע אם הבקשה התקבלה בשירות.'
-        : 'ההודעה לא נשלחה. הפרטים נשמרו בטופס; אפשר לנסות שוב או לכתוב ל־yifatkn@gmail.com.';
+      contactStatus.textContent = "לא התקבל אישור מהשירות. הפרטים נשמרו בטופס. כדאי לבדוק לפני שליחה חוזרת; אפשר גם לפתוח מייל באמצעות הקישור למטה.";
     } finally {
       clearTimeout(timeout);
       contactSending = false;
