@@ -5,7 +5,7 @@ Files over 25 MB are marked LARGE.
 .gitignore | 23
 .nojekyll | 0
 CNAME | 17
-FILES.txt | 75343
+FILES.txt | 75469
 README-HE.txt | 2732
 README.md | 514
 album.html | 68182
@@ -16,7 +16,7 @@ artwork/fish.pdf | 26945
 books-reader-en.js | 6878
 books-reader.css | 7887
 books-reader.js | 6953
-cairns-art.html | 14399
+cairns-art.html | 15057
 cairns-art/index.html | 190
 cairns-books.html | 22493
 cairns-books/index.html | 194
@@ -33,7 +33,7 @@ dates/index.html | 180
 documents/03d99d1a70d3311f.pdf | 4221760
 en/album.html | 67142
 en/album/index.html | 180
-en/cairns-art.html | 13010
+en/cairns-art.html | 13606
 en/cairns-art/index.html | 190
 en/cairns-books.html | 20229
 en/cairns-books/index.html | 194
@@ -47,14 +47,14 @@ en/cairns.html | 6921
 en/cairns/index.html | 182
 en/dates.html | 11915
 en/dates/index.html | 180
-en/fish.html | 15125
+en/fish.html | 15127
 en/fish/index.html | 178
 en/heart.html | 119005
 en/heart/index.html | 180
-en/home.html | 11900
+en/home.html | 11920
 en/home/index.html | 178
 en/index.html | 1004
-en/moments.html | 73697
+en/moments.html | 73932
 en/moments/index.html | 184
 en/network.html | 12110
 en/network/index.html | 184
@@ -64,7 +64,7 @@ english.css | 7226
 fish-cursor.css | 491
 fish-cursor.js | 2517
 fish-navigation.css | 1999
-fish.html | 16208
+fish.html | 16212
 fish/index.html | 178
 fonts.css | 1292
 fonts/Google-Sans-Flex-ExtraLight.ttf | 128984
@@ -145,6 +145,7 @@ images/books/library/poland-1.svg | 4050978
 images/books/library/poland-2.svg | 2052547
 images/books/library/poland-3.svg | 2375015
 images/books/library/poland-cover.svg | 2756266
+images/cairns/ilay-and-friends-mosaic.svg | 272355
 images/cairns/ilay-on-rock.jpeg.webp | 4119720
 images/cairns/image-1.jpg.webp | 94880
 images/cairns/image-10.jpg.webp | 26134
@@ -485,6 +486,7 @@ images/moments/surf-paddling-nov29.jpeg | 262124
 images/moments/surf-shore-nov29.jpeg | 148165
 images/moments/world-costume-nov29.jpeg | 254518
 images/moments/yifat-globe-shirt.jpg.webp | 1263378
+images/moments/yoav.jpeg | 27994
 images/music/apple.svg | 4298
 images/music/cover-2.png.webp | 22022
 images/music/cover-3.png.webp | 25606
@@ -572,7 +574,7 @@ images/shirts/color-8.jpeg.webp | 36696
 images/shirts/color-9.jpeg.webp | 137008
 index.html | 2820
 language-navigation.js | 1196
-moments.html | 74903
+moments.html | 75152
 moments/birthday-video.mp4 | 2787139
 moments/index.html | 184
 moments/love-video.mp4 | 1197048
@@ -1135,6 +1137,7 @@ originals/supplied/תמונות צבעים/פסים שורש.jpeg | 176636
 originals/supplied/תמונות צבעים/ציפור גן עדן.jpeg | 150697
 originals/supplied/תמונות צבעים/שמפניה.jpeg | 184175
 originals/supplied/תמונות צבעים/תכלת.jpeg | 198047
+originals/uploads-dec17/yoav.jpeg | 27994
 shirts-en.js | 3162
 shirts.js | 3336
 site-en.js | 32963
