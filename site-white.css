@@ -2101,7 +2101,7 @@ dialog.fabric-dialog > img {
 /* Phone layouts: center the hero copy, keep the contact form in flow, and stack the footer link. */
 @media(max-width:650px) {
  .home-page > main > .hero .home-hero-title {
-  top:50%; bottom:auto; left:4%; width:44%; transform:translateY(-50%); text-align:center;
+  top:36%; bottom:auto; left:24%; width:44%; transform:translateY(-50%); text-align:center;
  }
  dialog.contact-dialog > .contact-form { position:static; inset:auto; margin:0; z-index:auto; }
  dialog.contact-dialog > #contact-dialog-title { position:static; margin:0 0 24px; }
