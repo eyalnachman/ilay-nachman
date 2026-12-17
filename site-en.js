@@ -1,4 +1,13 @@
-function animateYears(element, onComplete) {
+async function animateYears(element, onComplete) {
+  // Never paint fallback digits or start the roll before the counter face is loaded.
+  try {
+    const faces = await document.fonts.load('200 100px "Google Sans Counter"', '19992023');
+    if (!faces.length) throw new Error('Counter font unavailable');
+  } catch {
+    onComplete();
+    return;
+  }
+  if (!element.isConnected) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const firstYear = 1999;
   const lastYear = 2023;
@@ -21,6 +30,7 @@ function animateYears(element, onComplete) {
     element.append(window);
     return { reel, steps: last - first, delay: [400, 0, 100, 0][column] };
   });
+  element.classList.add('counter-font-ready');
   if (reduced) {
     reels.forEach(({ reel, steps }) => { reel.style.transform = `translateY(-${steps * 1.2}em)`; });
     setTimeout(onComplete, 300);
