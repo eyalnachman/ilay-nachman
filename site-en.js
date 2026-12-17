@@ -549,12 +549,24 @@ if (contactDialog && contactMailButton) {
   const contactForm = contactDialog.querySelector('.contact-form');
   const contactStatus = contactForm.querySelector('.contact-status');
   const contactSubmit = contactForm.querySelector('[type="submit"]');
+  const contactFallback = document.createElement('a');
+  contactFallback.className = 'contact-email-fallback';
+  contactFallback.hidden = true;
+  contactFallback.textContent = 'Open email with your message';
+  contactStatus.after(contactFallback);
+  const updateContactFallback = () => {
+    const values = new FormData(contactForm);
+    const body = String(values.get('message') || '') + '\n\n' + String(values.get('name') || '') + '\n' + String(values.get('email') || '');
+    contactFallback.href = 'mailto:yifatkn@gmail.com?subject=' + encodeURIComponent(String(values.get('subject') || '')) + '&body=' + encodeURIComponent(body);
+  };
+  contactForm.addEventListener('input', updateContactFallback);
   let contactSending = false;
   contactForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (contactSending || !contactForm.reportValidity()) return;
     const fields = new FormData(contactForm);
     if (fields.get('_honey')) return;
+    contactFallback.hidden = true;
     contactSending = true;
     contactSubmit.disabled = true;
     contactForm.setAttribute('aria-busy', 'true');
@@ -583,10 +595,12 @@ if (contactDialog && contactMailButton) {
       contactForm.reset();
       contactStatus.textContent = 'Thank you. Your message has been accepted for delivery to the Nachman family.';
     } catch (error) {
+      updateContactFallback();
+      contactFallback.hidden = false;
       contactStatus.textContent = error.name === 'FormActivationRequired'
         ? 'The recipient email address is awaiting activation. Until then, please write to yifatkn@gmail.com.'
         : error.name === 'AbortError'
-        ? 'Delivery confirmation timed out. Your details are still in the form; please try again in a moment.'
+        ? 'The service did not confirm the request in time. Your details are saved in this form. Use the link below to open an email with your message. We cannot confirm whether the service received the request.'
         : 'Your message was not sent. Your details remain in the form. Please try again or email yifatkn@gmail.com.';
     } finally {
       clearTimeout(timeout);

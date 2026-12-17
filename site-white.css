@@ -1843,7 +1843,7 @@ dialog.heart-dialog .heart-story-top .heart-story-image {
   }
   dialog.moment-dialog,dialog.remembrance-dialog { padding:64px 44px 24px; }
   dialog.moment-dialog > form,dialog.remembrance-dialog > form,
-  dialog.event-dialog > form,dialog.heart-dialog > form,dialog.contact-dialog > form {
+  dialog.event-dialog > form,dialog.heart-dialog > form,dialog.contact-dialog > .dialog-close-form {
     position:absolute; inset:12px auto auto 12px; margin:0; z-index:10;
   }
   dialog > form > button { display:grid; place-items:center; width:44px; height:44px; margin:0; padding:0; line-height:1; }
@@ -2097,3 +2097,25 @@ dialog.fabric-dialog > img {
 
 /* The home banner spans the viewport without the inherited 5px side margins. */
 .home-page > main > .hero { margin-inline:0; }
+
+/* Phone layouts: center the hero copy, keep the contact form in flow, and stack the footer link. */
+@media(max-width:650px) {
+ .home-page > main > .hero .home-hero-title {
+  top:50%; bottom:auto; left:4%; width:44%; transform:translateY(-50%); text-align:center;
+ }
+ dialog.contact-dialog > .contact-form { position:static; inset:auto; margin:0; z-index:auto; }
+ dialog.contact-dialog > #contact-dialog-title { position:static; margin:0 0 24px; }
+ footer.memorial-footer .footer-living-lab > a,
+ footer.memorial-footer .footer-living-lab > span { display:block; text-align:center; }
+ footer.memorial-footer .footer-lab-separator { display:none; }
+}
+
+/* Keep the opening lettering slightly smaller on desktop. */
+@media(min-width:651px) {
+ .home-page > main > .hero .home-hero-title h1 { font-size:clamp(1.98rem,4.95vw,4.95rem); }
+ .home-page > main > .hero .home-hero-title span { font-size:clamp(1.98rem,3.96vw,3.96rem); }
+ html[lang="en"] .home-page > main > .hero .home-hero-title h1 { font-size:clamp(25.2px,3.24vw,43.2px); }
+ html[lang="en"] .home-page > main > .hero .home-hero-title span { font-size:clamp(24.66px,3.168vw,42.3px); }
+}
+.contact-email-fallback { display:block; text-align:center; padding:10px; text-decoration:underline; }
+.contact-email-fallback[hidden] { display:none; }

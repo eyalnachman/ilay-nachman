@@ -566,12 +566,24 @@ if (contactDialog && contactMailButton) {
   const contactForm = contactDialog.querySelector('.contact-form');
   const contactStatus = contactForm.querySelector('.contact-status');
   const contactSubmit = contactForm.querySelector('[type="submit"]');
+  const contactFallback = document.createElement('a');
+  contactFallback.className = 'contact-email-fallback';
+  contactFallback.hidden = true;
+  contactFallback.textContent = 'פתיחת מייל עם ההודעה שמילאת';
+  contactStatus.after(contactFallback);
+  const updateContactFallback = () => {
+    const values = new FormData(contactForm);
+    const body = String(values.get('message') || '') + '\n\n' + String(values.get('name') || '') + '\n' + String(values.get('email') || '');
+    contactFallback.href = 'mailto:yifatkn@gmail.com?subject=' + encodeURIComponent(String(values.get('subject') || '')) + '&body=' + encodeURIComponent(body);
+  };
+  contactForm.addEventListener('input', updateContactFallback);
   let contactSending = false;
   contactForm.addEventListener('submit', async event => {
     event.preventDefault();
     if (contactSending || !contactForm.reportValidity()) return;
     const fields = new FormData(contactForm);
     if (fields.get('_honey')) return;
+    contactFallback.hidden = true;
     contactSending = true;
     contactSubmit.disabled = true;
     contactForm.setAttribute('aria-busy', 'true');
@@ -600,10 +612,12 @@ if (contactDialog && contactMailButton) {
       contactForm.reset();
       contactStatus.textContent = 'תודה, ההודעה התקבלה לשליחה ליפעת.';
     } catch (error) {
+      updateContactFallback();
+      contactFallback.hidden = false;
       contactStatus.textContent = error.name === 'FormActivationRequired'
         ? 'כתובת היעד ממתינה לאישור במייל. עד להפעלת הטופס אפשר לכתוב ל־yifatkn@gmail.com.'
         : error.name === 'AbortError'
-        ? 'לא התקבל אישור שליחה בזמן. הפרטים נשמרו בטופס; אפשר לנסות שוב בעוד רגע.'
+        ? 'שירות השליחה לא אישר את הבקשה בזמן. הפרטים נשמרו; אפשר לפתוח מייל עם ההודעה באמצעות הקישור למטה. לא ידוע אם הבקשה התקבלה בשירות.'
         : 'ההודעה לא נשלחה. הפרטים נשמרו בטופס; אפשר לנסות שוב או לכתוב ל־yifatkn@gmail.com.';
     } finally {
       clearTimeout(timeout);
