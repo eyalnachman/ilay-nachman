@@ -2119,3 +2119,9 @@ dialog.fabric-dialog > img {
 }
 .contact-email-fallback { display:block; text-align:center; padding:10px; text-decoration:underline; }
 .contact-email-fallback[hidden] { display:none; }
+
+/* Compact artwork heading lines while leaving room below the closing credit. */
+.cairns-art-page .cairn-copy > p:first-child { white-space:normal; line-height:1.25; }
+.cairns-art-page .artwork-credit-title { line-height:1.2; }
+.cairns-art-page #cairn-mosaic .artwork-subtitle { line-height:1.4; margin-top:12px; }
+.cairns-art-page #cairn-mosaic { padding-bottom:clamp(72px,8vw,96px); }
