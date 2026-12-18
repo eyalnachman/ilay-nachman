@@ -82,22 +82,20 @@ if (homeVideo && heroTitle) {
   };
 }
 
-const introSessionKey = 'ilay-intro-seen';
-let hasSeenIntro = false;
+// External/direct entries show the intro; navigation within the site skips it.
+let arrivedFromSite = false;
 try {
-  hasSeenIntro = sessionStorage.getItem(introSessionKey) === 'true';
-  sessionStorage.setItem(introSessionKey, 'true');
+  arrivedFromSite = Boolean(document.referrer) && new URL(document.referrer).origin === location.origin;
 } catch {
-  // Continue normally when the browser blocks session storage.
+  // An absent or invalid referrer is treated as a new entry.
 }
 
 const year = document.querySelector('.year');
 if (year) {
-  if (hasSeenIntro) location.replace('home.html?intro=done');
-  else animateYears(year, () => location.replace('home.html?intro=done'));
+  animateYears(year, () => location.replace('home.html?intro=done'));
 } else if (homeVideo) {
   const params = new URLSearchParams(location.search);
-  if (hasSeenIntro || params.get('intro') === 'done') {
+  if (arrivedFromSite || params.get('intro') === 'done') {
     params.delete('intro');
     history.replaceState(null, '', location.pathname + (params.size ? '?' + params : '') + location.hash);
     startHomeVideo();
