@@ -1,29 +1,29 @@
-async function animateYears(element, onComplete) {
-  // Never paint fallback digits or start the roll before the counter face is loaded.
-  try {
-    const faces = await document.fonts.load('200 100px "Google Sans Counter"', '19992023');
-    if (!faces.length) throw new Error('Counter font unavailable');
-  } catch {
-    onComplete();
-    return;
-  }
-  if (!element.isConnected) return;
+// Outlines from the existing counter font keep the same numerals without a font download.
+const counterDigitOutlines = [{"path":"M648 -30Q407 -30 263.0 170.5Q119 371 119 716Q119 1061 263.0 1261.5Q407 1462 648 1462Q890 1462 1035.0 1261.5Q1180 1061 1180 716Q1180 371 1035.0 170.5Q890 -30 648 -30ZM649 65Q849 65 963.5 237.0Q1078 409 1078 717Q1078 1024 963.5 1195.5Q849 1367 649 1367Q450 1367 335.5 1195.5Q221 1024 221 716Q221 409 335.5 237.0Q450 65 649 65Z","offset":50.5},{"path":"M424 0Q424 0 424.0 0.0Q424 0 424 0V1293L134 1076Q134 1076 134.0 1076.0Q134 1076 134 1076L81 1155Q81 1155 81.0 1155.0Q81 1155 81 1155L459 1434Q459 1434 459.0 1434.0Q459 1434 459 1434H524Q524 1434 524.0 1434.0Q524 1434 524 1434V0Q524 0 524.0 0.0Q524 0 524 0Z","offset":347.5},{"path":"M101 0Q101 0 101.0 0.0Q101 0 101 0V101Q101 101 101.0 101.0Q101 101 101 101L644 700Q726 790 775.5 882.0Q825 974 825 1078Q825 1207 740.5 1287.0Q656 1367 520 1367Q404 1367 324.0 1309.0Q244 1251 191 1126Q191 1126 191.0 1126.0Q191 1126 191 1126L99 1162Q99 1162 99.0 1162.0Q99 1162 99 1162Q162 1317 266.0 1389.5Q370 1462 523 1462Q701 1462 814.5 1354.5Q928 1247 928 1076Q928 964 876.0 856.5Q824 749 718 635L225 100L227 96H950Q950 96 950.0 96.0Q950 96 950 96V0Q950 0 950.0 0.0Q950 0 950 0Z","offset":173.0},{"path":"M537 -30Q425 -30 341.0 9.5Q257 49 199.5 119.0Q142 189 94 331Q94 331 94.0 331.0Q94 331 94 331L187 369Q187 369 187.0 369.0Q187 369 187 369Q228 247 273.5 189.0Q319 131 385.0 98.0Q451 65 541 65Q689 65 780.5 158.0Q872 251 872 390Q872 542 777.0 623.0Q682 704 532 704H418Q418 704 418.0 704.0Q418 704 418 704V798Q418 798 418.0 798.0Q418 798 418 798H524Q660 798 742.0 875.0Q824 952 824 1085Q824 1214 744.0 1290.5Q664 1367 530 1367Q454 1367 396.5 1342.0Q339 1317 298.0 1272.5Q257 1228 210 1128Q210 1128 210.0 1128.0Q210 1128 210 1128L117 1168Q117 1168 117.0 1168.0Q117 1168 117 1168Q172 1289 227.0 1344.5Q282 1400 358.5 1431.0Q435 1462 534 1462Q712 1462 819.0 1361.5Q926 1261 926 1091Q926 959 862.0 871.5Q798 784 686 758V754Q818 726 896.0 630.5Q974 535 974 386Q974 204 850.5 87.0Q727 -30 537 -30Z","offset":158.5},{"path":"M771 0Q771 0 771.0 0.0Q771 0 771 0V388V420V1335L821 1282H767L206 445H808H839H1071Q1071 445 1071.0 445.0Q1071 445 1071 445V351Q1071 351 1071.0 351.0Q1071 351 1071 351H90Q90 351 90.0 351.0Q90 351 90 351V429Q90 429 90.0 429.0Q90 429 90 429L765 1438Q765 1438 765.0 1438.0Q765 1438 765 1438H871Q871 1438 871.0 1438.0Q871 1438 871 1438V0Q871 0 871.0 0.0Q871 0 871 0Z","offset":116.5},{"path":"M548 -31Q429 -31 341.5 16.0Q254 63 201.0 137.5Q148 212 104 342Q104 342 104.0 342.0Q104 342 104 342L195 378Q195 378 195.0 378.0Q195 378 195 378Q230 275 270.0 211.0Q310 147 379.5 105.5Q449 64 550 64Q700 64 795.5 166.0Q891 268 891 440Q891 605 798.5 702.5Q706 800 558 800Q461 800 382.5 760.0Q304 720 244 633Q244 633 244.0 633.0Q244 633 244 633L141 673Q141 673 141.0 673.0Q141 673 141 673L234 1432Q234 1432 234.0 1432.0Q234 1432 234 1432H915Q915 1432 915.0 1432.0Q915 1432 915 1432V1336Q915 1336 915.0 1336.0Q915 1336 915 1336H316L244 751L249 750Q300 815 383.5 854.5Q467 894 576 894Q757 894 875.0 768.5Q993 643 993 439Q993 232 867.5 100.5Q742 -31 548 -31Z","offset":150.0},{"path":"M575 -30Q372 -30 238.5 99.5Q105 229 105 435Q105 534 142.5 632.0Q180 730 263 848L695 1464Q695 1464 695.0 1464.0Q695 1464 695 1464L776 1408Q776 1408 776.0 1408.0Q776 1408 776 1408L361 825L364 822Q409 857 469.5 874.5Q530 892 599 892Q782 892 912.0 765.0Q1042 638 1042 442Q1042 240 908.0 105.0Q774 -30 575 -30ZM576 65Q734 65 837.5 169.0Q941 273 941 437Q941 595 837.0 698.0Q733 801 576 801Q416 801 311.0 700.0Q206 599 206 436Q206 272 312.0 168.5Q418 65 576 65Z","offset":132.5},{"path":"M174 24Q174 24 174.0 24.0Q174 24 174 24L852 1332L851 1336H75Q75 1336 75.0 1336.0Q75 1336 75 1336V1432Q75 1432 75.0 1432.0Q75 1432 75 1432H957Q957 1432 957.0 1432.0Q957 1432 957 1432V1330Q957 1330 957.0 1330.0Q957 1330 957 1330L265 -22Q265 -22 265.0 -22.0Q265 -22 265 -22Z","offset":185.5},{"path":"M550 -30Q354 -30 230.5 85.5Q107 201 107 384Q107 533 188.5 633.0Q270 733 404 763V767Q297 799 230.5 883.5Q164 968 164 1088Q164 1251 273.5 1356.5Q383 1462 551 1462Q719 1462 828.5 1356.5Q938 1251 938 1088Q938 967 868.0 880.5Q798 794 693 767V763Q830 733 911.5 633.0Q993 533 993 384Q993 200 869.5 85.0Q746 -30 550 -30ZM550 65Q701 65 796.0 153.0Q891 241 891 387Q891 534 796.5 625.0Q702 716 550 716Q401 716 305.0 627.0Q209 538 209 390Q209 245 304.0 155.0Q399 65 550 65ZM550 807Q676 807 756.5 887.0Q837 967 837 1091Q837 1211 756.5 1288.5Q676 1366 550 1366Q425 1366 345.0 1288.5Q265 1211 265 1091Q265 967 345.0 887.0Q425 807 550 807Z","offset":150.0},{"path":"M560 1462Q763 1462 896.5 1332.5Q1030 1203 1030 997Q1030 898 992.5 800.0Q955 702 871 584L440 -32Q440 -32 440.0 -32.0Q440 -32 440 -32L358 24Q358 24 358.0 24.0Q358 24 358 24L773 607L771 610Q726 575 665.0 557.5Q604 540 535 540Q353 540 222.5 667.0Q92 794 92 990Q92 1192 226.5 1327.0Q361 1462 560 1462ZM559 1367Q401 1367 297.0 1263.0Q193 1159 193 995Q193 837 297.5 734.0Q402 631 559 631Q718 631 823.5 732.0Q929 833 929 996Q929 1160 823.0 1263.5Q717 1367 559 1367Z","offset":132.5}];
+function animateYears(element, onComplete) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const firstYear = 1999;
-  const lastYear = 2023;
   element.replaceChildren();
   element.dir = 'ltr';
-  // Each column rolls forwards through its own carry sequence, like an odometer.
   const reels = [1000, 100, 10, 1].map((place, column) => {
-    const first = Math.floor(firstYear / place);
-    const last = Math.floor(lastYear / place);
+    const first = Math.floor(1999 / place);
+    const last = Math.floor(2023 / place);
     const window = document.createElement('span');
     window.className = 'year-digit';
     const reel = document.createElement('span');
     reel.className = 'year-reel';
     for (let value = first; value <= last; value++) {
       const item = document.createElement('span');
-      item.textContent = value % 10;
+      const outline = counterDigitOutlines[value % 10];
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 1400 2400');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.style.cssText = 'display:block;width:100%;height:100%;overflow:visible';
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', outline.path);
+      path.setAttribute('transform', `translate(${outline.offset} 1880) scale(1 -1)`);
+      path.setAttribute('fill', 'currentColor');
+      svg.append(path);
+      item.append(svg);
       reel.append(item);
     }
     window.append(reel);
@@ -31,20 +31,45 @@ async function animateYears(element, onComplete) {
     return { reel, steps: last - first, delay: [400, 0, 100, 0][column] };
   });
   element.classList.add('counter-font-ready');
-  if (reduced) {
-    reels.forEach(({ reel, steps }) => { reel.style.transform = `translateY(-${steps * 1.2}em)`; });
-    setTimeout(onComplete, 300);
-    return;
-  }
-  // Reference timing: a one-second hold, slower four-and-a-half-second roll, staggered carries.
-  setTimeout(() => {
-    if (!element.isConnected) return;
-    reels.forEach(({ reel, steps, delay }) => {
-      reel.style.transition = `transform 4500ms cubic-bezier(.77,0,.175,1) ${delay}ms`;
-      reel.style.transform = `translateY(-${steps * 1.2}em)`;
-    });
-  }, 1000);
-  setTimeout(onComplete, 6400);
+  let elapsed = 0;
+  let previousFrame = null;
+  let rolled = false;
+  let finished = false;
+  let frameHandle = null;
+  const duration = reduced ? 3000 : 6400;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    document.removeEventListener('visibilitychange', visibilityChanged);
+    onComplete();
+  };
+  const scheduleFrame = () => { frameHandle = requestAnimationFrame(frame); };
+  const frame = now => {
+    frameHandle = null;
+    if (finished || !element.isConnected) return;
+    if (document.visibilityState === 'hidden') { previousFrame = null; return; }
+    if (previousFrame !== null) elapsed += Math.min(now - previousFrame, 100);
+    previousFrame = now;
+    if (!rolled && elapsed >= 1000) {
+      rolled = true;
+      reels.forEach(({ reel, steps, delay }) => {
+        if (!reduced) reel.style.transition = `transform 4500ms cubic-bezier(.77,0,.175,1) ${delay}ms`;
+        reel.style.transform = `translateY(-${steps * 1.2}em)`;
+      });
+    }
+    if (elapsed >= duration) finish();
+    else scheduleFrame();
+  };
+  const visibilityChanged = () => {
+    previousFrame = null;
+    if (frameHandle !== null) cancelAnimationFrame(frameHandle);
+    frameHandle = null;
+    const hidden = document.visibilityState === 'hidden';
+    element.getAnimations?.({ subtree:true }).forEach(animation => hidden ? animation.pause() : animation.play());
+    if (!hidden && !finished) scheduleFrame();
+  };
+  document.addEventListener('visibilitychange', visibilityChanged);
+  scheduleFrame();
 }
 
 const homeVideo = document.querySelector('.home-page > main > .hero video');

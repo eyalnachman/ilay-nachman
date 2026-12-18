@@ -51,9 +51,9 @@ en/fish.html | 15127
 en/fish/index.html | 178
 en/heart.html | 119005
 en/heart/index.html | 180
-en/home.html | 12166
+en/home.html | 12068
 en/home/index.html | 178
-en/index.html | 1166
+en/index.html | 1068
 en/moments.html | 73932
 en/moments/index.html | 184
 en/network.html | 12110
@@ -76,7 +76,7 @@ fonts/GoogleSans-OFL.txt | 4488
 fonts/Ilay-Handwriting.ttf | 19344
 heart.html | 142444
 heart/index.html | 180
-home.html | 14442
+home.html | 14344
 home/index.html | 2081
 images/accessibility-icon.webp | 9964
 images/artwork/Ilay-disco.png | 1285449
@@ -572,7 +572,7 @@ images/shirts/color-6.jpg.webp | 100628
 images/shirts/color-7.jpeg.webp | 103458
 images/shirts/color-8.jpeg.webp | 36696
 images/shirts/color-9.jpeg.webp | 137008
-index.html | 2982
+index.html | 2884
 language-navigation.js | 1196
 moments.html | 75152
 moments/birthday-video.mp4 | 2787139
@@ -1140,10 +1140,10 @@ originals/supplied/תמונות צבעים/תכלת.jpeg | 198047
 originals/uploads-dec17/yoav.jpeg | 27994
 shirts-en.js | 3162
 shirts.js | 3336
-site-en.js | 33136
+site-en.js | 39244
 site-white.css | 111980
 site.css | 17579
-site.js | 34218
+site.js | 40326
 vibe.html | 8942
 vibe/index.html | 178
 video/hero-home.mp4 | 5251924
